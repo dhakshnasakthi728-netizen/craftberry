@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Lock, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, LocateFixed, Lock, MessageCircle, ShoppingBag } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { effectivePrice, formatINR } from '../lib/format';
 import { validateCheckout } from '../lib/validation';
@@ -33,6 +33,75 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [ownerLink, setOwnerLink] = useState<string | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locationNote, setLocationNote] = useState<string | null>(null);
+
+  const useCurrentLocation = async () => {
+    setLocationNote(null);
+    if (!('geolocation' in navigator)) {
+      setLocationNote('Location is not supported by this browser. Please enter your address manually.');
+      return;
+    }
+
+    setLocating(true);
+    try {
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 300000,
+        });
+      });
+
+      const { latitude, longitude } = position.coords;
+      let addressText = `Latitude: ${latitude.toFixed(5)}, Longitude: ${longitude.toFixed(5)}`;
+
+      try {
+        const response = await fetch(
+          `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&localityLanguage=en`,
+          { headers: { Accept: 'application/json' } }
+        );
+        if (response.ok) {
+          const data = (await response.json()) as {
+            locality?: string;
+            city?: string;
+            principalSubdivision?: string;
+            postcode?: string;
+            countryName?: string;
+            localityInfo?: { informative?: Array<{ name?: string; order?: number }> };
+          };
+          const parts = [
+            data.locality,
+            data.city,
+            data.principalSubdivision,
+            data.postcode,
+            data.countryName,
+          ].filter((v, i, arr): v is string => Boolean(v && arr.indexOf(v) === i));
+          if (parts.length > 0) addressText = parts.join(', ');
+        } else {
+          setLocationNote('Coordinates detected, but address lookup was unavailable. Please complete the address manually.');
+        }
+      } catch {
+        setLocationNote('Coordinates detected, but address lookup was unavailable. Please complete the address manually.');
+      }
+
+      const hadAddress = form.delivery_address.trim().length > 0;
+      if (!hadAddress) {
+        setForm((prev) => ({ ...prev, delivery_address: prev.delivery_address.trim() ? prev.delivery_address : addressText }));
+        setLocationNote((prev) => prev ?? 'Location detected and address filled. Please review and edit it before placing your order.');
+      } else {
+        setLocationNote(`Location detected (${latitude.toFixed(4)}, ${longitude.toFixed(4)}). We did not overwrite your existing address.`);
+      }
+    } catch (err) {
+      const code = typeof err === 'object' && err && 'code' in err ? (err as GeolocationPositionError).code : 0;
+      if (code === 1) setLocationNote('Location permission was denied. Please allow location access or enter your address manually.');
+      else if (code === 2) setLocationNote('Your location could not be determined. Please check location services and try again.');
+      else if (code === 3) setLocationNote('Location request timed out. Please try again or enter your address manually.');
+      else setLocationNote('Could not get your current location. Please enter your address manually.');
+    } finally {
+      setLocating(false);
+    }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -120,12 +189,28 @@ export default function Checkout() {
             <Input type="email" value={form.customer_email} onChange={(e) => setForm({ ...form, customer_email: e.target.value })} placeholder="you@example.com" error={errors.customer_email} />
           </Field>
           <Field label="Complete Delivery Address" required error={errors.delivery_address}>
-            <Textarea
-              value={form.delivery_address}
-              onChange={(e) => setForm({ ...form, delivery_address: e.target.value })}
-              placeholder="House / flat no., street, landmark, area, city, state and PIN code"
-              error={errors.delivery_address}
-            />
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={useCurrentLocation}
+                  loading={locating}
+                  icon={<LocateFixed className="h-4 w-4" />}
+                >
+                  Use My Current Location
+                </Button>
+                <span className="text-xs text-cocoa-500">Optional. We only access location when you click this button.</span>
+              </div>
+              {locationNote && <p className="text-xs text-cocoa-600">{locationNote}</p>}
+              <Textarea
+                value={form.delivery_address}
+                onChange={(e) => setForm({ ...form, delivery_address: e.target.value })}
+                placeholder="House / flat no., street, landmark, area, city, state and PIN code"
+                error={errors.delivery_address}
+              />
+            </div>
           </Field>
           <Field label="Order Notes" hint="Personalization details (name, initial, colours), optional">
             <Textarea

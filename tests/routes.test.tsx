@@ -8,6 +8,39 @@ import { ToastProvider } from '../src/context/ToastContext';
 
 window.scrollTo = vi.fn();
 
+class MockIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() { return []; }
+}
+
+Object.defineProperty(window, 'IntersectionObserver', {
+  value: MockIntersectionObserver,
+  configurable: true,
+  writable: true,
+});
+Object.defineProperty(globalThis, 'IntersectionObserver', {
+  value: MockIntersectionObserver,
+  configurable: true,
+  writable: true,
+});
+
+Object.defineProperty(window, 'matchMedia', {
+  value: (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }),
+  configurable: true,
+  writable: true,
+});
+
 const storageData = new Map<string, string>();
 const memoryStorage = {
   getItem: (key: string) => storageData.get(key) ?? null,
