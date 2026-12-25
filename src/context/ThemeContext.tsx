@@ -1,62 +1,63 @@
-﻿import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-export type ThemePreference = 'light' | 'dark' | 'system';
+export type ThemeMode = 'light' | 'dark';
 
 interface ThemeState {
-  preference: ThemePreference;
-  resolved: 'light' | 'dark';
-  setPreference: (value: ThemePreference) => void;
+  theme: ThemeMode;
+  setTheme: (value: ThemeMode) => void;
+  toggleTheme: () => void;
 }
 
-const STORAGE_KEY = 'craftberry_theme';
+const BASE_KEY = 'craftberry_theme';
 
 const ThemeContext = createContext<ThemeState | undefined>(undefined);
 
-function getSystemTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function readStoredTheme(userId?: string | null): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  const keys = userId ? [`${BASE_KEY}:${userId}`, BASE_KEY] : [BASE_KEY];
+  for (const key of keys) {
+    const saved = window.localStorage.getItem(key);
+    if (saved === 'dark' || saved === 'light') return saved;
+  }
+  return 'light';
 }
 
-function applyTheme(resolved: 'light' | 'dark') {
+function applyTheme(theme: ThemeMode) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  root.classList.toggle('dark', resolved === 'dark');
-  root.style.colorScheme = resolved;
+  root.classList.toggle('dark', theme === 'dark');
+  root.style.colorScheme = theme;
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreferenceState] = useState<ThemePreference>(() => {
-    if (typeof window === 'undefined') return 'system';
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
-  });
-  const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
+export function ThemeProvider({ children, userId }: { children: ReactNode; userId?: string | null }) {
+  const [theme, setThemeState] = useState<ThemeMode>('light');
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => setSystemTheme(media.matches ? 'dark' : 'light');
-    handler();
-    media.addEventListener?.('change', handler);
-    return () => media.removeEventListener?.('change', handler);
-  }, []);
+    // Logged-out visitors always see Light. Logged-in users get their saved preference.
+    const next = userId ? readStoredTheme(userId) : 'light';
+    setThemeState(next);
+    applyTheme(next);
+  }, [userId]);
 
-  const resolved = preference === 'system' ? systemTheme : preference;
-
-  useEffect(() => {
-    applyTheme(resolved);
-  }, [resolved]);
-
-  const setPreference = (value: ThemePreference) => {
-    setPreferenceState(value);
+  const setTheme = useCallback((value: ThemeMode) => {
+    setThemeState(value);
+    applyTheme(value);
     try {
-      window.localStorage.setItem(STORAGE_KEY, value);
+      if (userId) {
+        window.localStorage.setItem(`${BASE_KEY}:${userId}`, value);
+      } else {
+        window.localStorage.setItem(BASE_KEY, value);
+      }
     } catch {
       // ignore
     }
-  };
+  }, [userId]);
 
-  const value = useMemo(() => ({ preference, resolved, setPreference }), [preference, resolved]);
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  }, [setTheme, theme]);
+
+  const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

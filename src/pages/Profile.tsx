@@ -14,7 +14,7 @@ import { FlowerDecor } from '../components/craft/Decorations';
 export default function Profile() {
   useDocumentTitle('My Profile');
   const { user, profile, refreshProfile, logout } = useAuth();
-  const { preference, setPreference } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const toast = useToast();
   const navigate = useNavigate();
   const [fullName, setFullName] = useState(profile?.full_name ?? '');
@@ -111,23 +111,18 @@ export default function Profile() {
 
           <div className="mt-8 border-t border-cream-300 pt-6">
             <h3 className="font-display text-xl font-semibold text-cocoa-800">Appearance</h3>
-            <p className="mt-1 text-xs text-cocoa-500">Choose how CraftBerry looks on this device. Your choice is saved for next time.</p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {([
-                { value: 'light', label: 'Light', note: 'Bright and warm' },
-                { value: 'dark', label: 'Dark', note: 'Easy on the eyes' },
-                { value: 'system', label: 'System', note: 'Match your device' },
-              ] as const).map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setPreference(option.value)}
-                  className={`rounded-2xl border px-4 py-3 text-left transition ${preference === option.value ? 'border-berry-300 bg-berry-50' : 'border-cream-300 bg-white/70 hover:border-lavender-200'}`}
-                >
-                  <p className="text-sm font-bold text-cocoa-800">{option.label}</p>
-                  <p className="mt-1 text-xs text-cocoa-500">{option.note}</p>
-                </button>
-              ))}
+            <p className="mt-1 text-xs text-cocoa-500">Switch between Light and Dark theme. Your preference is saved for your account on this device.</p>
+            <div className="mt-4 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white/80 px-4 py-2.5 text-sm font-bold text-cocoa-700 transition hover:border-berry-200 hover:text-berry-600"
+                aria-label="Toggle dark mode"
+              >
+                <span className={`inline-block h-2.5 w-2.5 rounded-full ${theme === 'dark' ? 'bg-berry-500' : 'bg-amber-400'}`} />
+                {theme === 'dark' ? 'Dark mode on' : 'Light mode on'}
+              </button>
+              <span className="text-xs text-cocoa-500">Click to switch to {theme === 'dark' ? 'Light' : 'Dark'}.</span>
             </div>
           </div>
         </div>

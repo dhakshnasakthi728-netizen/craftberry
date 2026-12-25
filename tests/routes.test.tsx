@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import App from '../src/App';
+import { AppThemeProvider } from '../src/context/AppThemeProvider';
 import { AuthProvider } from '../src/context/AuthContext';
 import { CartProvider } from '../src/context/CartContext';
 import { ToastProvider } from '../src/context/ToastContext';
@@ -59,9 +60,11 @@ function renderApp() {
   return render(
     <ToastProvider>
       <AuthProvider>
-        <CartProvider>
-          <App />
-        </CartProvider>
+        <AppThemeProvider>
+          <CartProvider>
+            <App />
+          </CartProvider>
+        </AppThemeProvider>
       </AuthProvider>
     </ToastProvider>
   );

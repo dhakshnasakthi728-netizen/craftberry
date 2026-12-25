@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, LogOut, Menu, PackageSearch, ShoppingBag, User, X } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu, Moon, PackageSearch, ShoppingBag, Sun, User, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
+import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { CraftberryLogo } from '../craft/CraftberryLogo';
 import { Button } from '../ui/Button';
@@ -20,6 +21,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { itemCount } = useCart();
   const { profile, isOwner, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -47,6 +49,17 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {profile && (
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="rounded-full p-2.5 text-cocoa-700 transition hover:bg-berry-50 hover:text-berry-600"
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            >
+              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
+          )}
           <Link to="/cart" aria-label={`Shopping cart, ${itemCount} items`} className="relative rounded-full p-2.5 text-cocoa-700 transition hover:bg-berry-50 hover:text-berry-600">
             <ShoppingBag className="h-5 w-5" />
             {itemCount > 0 && (
