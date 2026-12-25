@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-50 text-cocoa-800 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(251, 224, 232, 0.45), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(237, 230, 247, 0.5), transparent 26%),
+      radial-gradient(circle at 50% 95%, rgba(255, 233, 218, 0.4), transparent 34%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  ::selection {
+    @apply bg-berry-200 text-cocoa-800;
+  }
+}
+
+@layer components {
+  .paper-card {
+    @apply rounded-4xl border border-cream-300/80 bg-cream-50/95 shadow-soft;
+    background-image: radial-gradient(rgba(176, 141, 112, 0.045) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .craft-card {
+    @apply rounded-3xl border border-cream-300/70 bg-white/90 shadow-soft transition-all duration-300;
+  }
+  .craft-card:hover {
+    @apply -translate-y-1 shadow-card;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-bold text-cocoa-700;
+  }
+  .field-input {
+    @apply w-full rounded-2xl border border-cream-300 bg-white/90 px-4 py-3 text-sm text-cocoa-800 placeholder:text-cocoa-400/70 outline-none transition focus:border-berry-300 focus:ring-4 focus:ring-berry-100;
+  }
+  .crochet-border {
+    background-image: radial-gradient(circle at 10px 0, #F5C3D1 9px, transparent 10px),
+      radial-gradient(circle at 30px 0, #F5C3D1 9px, transparent 10px);
+    background-size: 40px 12px;
+    background-repeat: repeat-x;
+  }
+  .paper-texture {
+    background-image: radial-gradient(rgba(138, 103, 78, 0.07) 0.8px, transparent 0.8px);
+    background-size: 12px 12px;
+  }
+  .handmade-underline {
+    background: linear-gradient(transparent 68%, rgba(245, 195, 209, 0.85) 68%);
+  }
+}

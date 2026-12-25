@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Credentials and service accounts
+*.json.service-account
+service-account*.json
+credentials*.json
+
+# Logs and system files
+*.log
+.DS_Store
+*.tsbuildinfo
