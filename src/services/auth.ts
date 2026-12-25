@@ -48,6 +48,18 @@ export async function updateProfile(
   return data as Profile;
 }
 
+export async function setProfileRole(userId: string, role: 'customer' | 'owner'): Promise<Profile> {
+  const client = requireSupabase();
+  const { data, error } = await client
+    .from('profiles')
+    .update({ role })
+    .eq('id', userId)
+    .select('*')
+    .single();
+  if (error) throw new Error(friendlyAuthError(error, 'Could not update the account role.'));
+  return data as Profile;
+}
+
 export async function signIn(email: string, password: string): Promise<Profile> {
   const client = requireSupabase();
   const { data, error } = await client.auth.signInWithPassword({ email: email.trim(), password });
