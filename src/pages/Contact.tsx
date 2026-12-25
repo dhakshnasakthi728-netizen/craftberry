@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { businessEmail, isPreviewMode, ownerWhatsApp } from '../lib/env';
@@ -33,7 +33,7 @@ export default function Contact() {
     setSubmitting(true);
     try {
       await submitContactMessage(form);
-      toast.success('Message received 💌', 'The Craftberry owner can read it in the dashboard.');
+      toast.success('Message received ðŸ’Œ', 'The Craftberry owner can read it in the dashboard.');
       setForm({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (err) {
       toast.error('Could not send message', err instanceof Error ? err.message : 'Please try again.');
@@ -42,7 +42,7 @@ export default function Contact() {
     }
   };
 
-  const whatsappLink = buildWhatsAppLink(ownerWhatsApp, 'Hello Craftberry! I have a question 🌸');
+  const whatsappLink = buildWhatsAppLink(ownerWhatsApp, 'Hello Craftberry! I have a question ðŸŒ¸');
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -64,7 +64,7 @@ export default function Contact() {
               <div>
                 <p className="font-bold text-cocoa-800">Business WhatsApp</p>
                 <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-berry-600 hover:underline">+{ownerWhatsApp}</a>
-                <p className="mt-0.5 text-xs text-cocoa-500">Opens WhatsApp with a pre-filled message — press Send to chat.</p>
+                <p className="mt-0.5 text-xs text-cocoa-500">Opens WhatsApp with a pre-filled message â€” press Send to chat.</p>
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -72,14 +72,14 @@ export default function Contact() {
               <div>
                 <p className="font-bold text-cocoa-800">Email</p>
                 <p className="text-cocoa-600">{businessEmail}</p>
-                <p className="mt-0.5 text-xs text-cocoa-500">Placeholder — owner email will be added later.</p>
+                <p className="mt-0.5 text-xs text-cocoa-500">Placeholder â€” owner email will be added later.</p>
               </div>
             </li>
             <li className="flex items-start gap-3">
               <div className="rounded-2xl bg-lavender-100 p-2.5 text-lavender-700"><MapPin className="h-5 w-5" /></div>
               <div>
                 <p className="font-bold text-cocoa-800">Handmade In</p>
-                <p className="text-cocoa-600">India · Delivery across India</p>
+                <p className="text-cocoa-600">India Â· Delivery across India</p>
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -94,7 +94,7 @@ export default function Contact() {
           <div className="mt-7 rounded-2xl border border-cream-300 bg-white/80 p-4">
             <p className="text-xs font-bold text-cocoa-700">Social Media</p>
             <div className="mt-2 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-berry-50 px-3 py-1.5 text-xs font-semibold text-berry-600"><Instagram className="h-3.5 w-3.5" /> Instagram · coming soon</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-berry-50 px-3 py-1.5 text-xs font-semibold text-berry-600"><Instagram className="h-3.5 w-3.5" /> Instagram Â· coming soon</span>
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function Contact() {
             </Field>
             <div className="sm:col-span-2">
               <Field label="Message" required error={errors.message}>
-                <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us what you're looking for…" error={errors.message} />
+                <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us what you're looking forâ€¦" error={errors.message} />
               </Field>
             </div>
             <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
@@ -133,3 +133,4 @@ export default function Contact() {
     </div>
   );
 }
+

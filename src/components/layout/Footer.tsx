@@ -64,9 +64,9 @@ export function Footer() {
               <a href={buildWhatsAppLink(ownerWhatsApp, 'Hello Craftberry!')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="rounded-full bg-emerald-50 p-2 text-emerald-700 hover:bg-emerald-100">
                 <MessageCircle className="h-4 w-4" />
               </a>
-              <span aria-label="Instagram placeholder" title="Instagram handle coming soon" className="rounded-full bg-berry-50 p-2 text-berry-400">
+              <a href="https://www.instagram.com/_craftberry_._/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="rounded-full bg-berry-50 p-2 text-berry-500 hover:bg-berry-100">
                 <Instagram className="h-4 w-4" />
-              </span>
+              </a>
             </li>
           </ul>
         </div>

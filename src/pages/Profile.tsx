@@ -5,6 +5,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { formatDate } from '../lib/format';
 import { updateProfile } from '../services/auth';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { Button } from '../components/ui/Button';
 import { Field, Input } from '../components/ui/FormFields';
@@ -13,6 +14,7 @@ import { FlowerDecor } from '../components/craft/Decorations';
 export default function Profile() {
   useDocumentTitle('My Profile');
   const { user, profile, refreshProfile, logout } = useAuth();
+  const { preference, setPreference } = useTheme();
   const toast = useToast();
   const navigate = useNavigate();
   const [fullName, setFullName] = useState(profile?.full_name ?? '');
@@ -106,6 +108,28 @@ export default function Profile() {
             </Field>
             <Button type="submit" loading={saving} icon={<Save className="h-4 w-4" />}>Save Changes</Button>
           </form>
+
+          <div className="mt-8 border-t border-cream-300 pt-6">
+            <h3 className="font-display text-xl font-semibold text-cocoa-800">Appearance</h3>
+            <p className="mt-1 text-xs text-cocoa-500">Choose how CraftBerry looks on this device. Your choice is saved for next time.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {([
+                { value: 'light', label: 'Light', note: 'Bright and warm' },
+                { value: 'dark', label: 'Dark', note: 'Easy on the eyes' },
+                { value: 'system', label: 'System', note: 'Match your device' },
+              ] as const).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setPreference(option.value)}
+                  className={`rounded-2xl border px-4 py-3 text-left transition ${preference === option.value ? 'border-berry-300 bg-berry-50' : 'border-cream-300 bg-white/70 hover:border-lavender-200'}`}
+                >
+                  <p className="text-sm font-bold text-cocoa-800">{option.label}</p>
+                  <p className="mt-1 text-xs text-cocoa-500">{option.note}</p>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

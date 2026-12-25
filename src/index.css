@@ -6,16 +6,26 @@
   :root {
     color-scheme: light;
   }
+  .dark {
+    color-scheme: dark;
+  }
   html {
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-cream-50 text-cocoa-800 font-sans antialiased;
+    @apply bg-cream-50 text-cocoa-800 font-sans antialiased transition-colors duration-300;
     background-image:
       radial-gradient(circle at 12% 8%, rgba(251, 224, 232, 0.45), transparent 28%),
       radial-gradient(circle at 88% 18%, rgba(237, 230, 247, 0.5), transparent 26%),
       radial-gradient(circle at 50% 95%, rgba(255, 233, 218, 0.4), transparent 34%);
     background-attachment: fixed;
+  }
+  .dark body {
+    @apply bg-[#1b1715] text-cream-100;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(199, 84, 120, 0.12), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(154, 123, 199, 0.12), transparent 26%),
+      radial-gradient(circle at 50% 95%, rgba(232, 140, 93, 0.08), transparent 34%);
   }
   h1, h2, h3 {
     font-family: 'Playfair Display', Georgia, serif;
@@ -31,8 +41,15 @@
     background-image: radial-gradient(rgba(176, 141, 112, 0.045) 1px, transparent 1px);
     background-size: 14px 14px;
   }
+  .dark .paper-card {
+    @apply border-[#3a2f2a] bg-[#241f1d]/95 shadow-none;
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  }
   .craft-card {
     @apply rounded-3xl border border-cream-300/70 bg-white/90 shadow-soft transition-all duration-300;
+  }
+  .dark .craft-card {
+    @apply border-[#3a2f2a] bg-[#2a2422]/95 shadow-none;
   }
   .craft-card:hover {
     @apply -translate-y-1 shadow-card;
@@ -43,8 +60,14 @@
   .field-label {
     @apply mb-1.5 block text-sm font-bold text-cocoa-700;
   }
+  .dark .field-label {
+    @apply text-cream-200;
+  }
   .field-input {
     @apply w-full rounded-2xl border border-cream-300 bg-white/90 px-4 py-3 text-sm text-cocoa-800 placeholder:text-cocoa-400/70 outline-none transition focus:border-berry-300 focus:ring-4 focus:ring-berry-100;
+  }
+  .dark .field-input {
+    @apply border-[#4a3d37] bg-[#1f1a18] text-cream-100 placeholder:text-cream-300/40 focus:ring-berry-500/20;
   }
   .crochet-border {
     background-image: radial-gradient(circle at 10px 0, #F5C3D1 9px, transparent 10px),
@@ -59,4 +82,22 @@
   .handmade-underline {
     background: linear-gradient(transparent 68%, rgba(245, 195, 209, 0.85) 68%);
   }
+  .dark .text-cocoa-800 { color: #f7efe8; }
+  .dark .text-cocoa-700 { color: #efe2d5; }
+  .dark .text-cocoa-600 { color: #dccdbf; }
+  .dark .text-cocoa-500 { color: #c8b7a7; }
+  .dark .text-cocoa-400 { color: #b8a697; }
+  .dark .bg-cream-50 { background-color: #1b1715; }
+  .dark .bg-cream-50\/90 { background-color: rgba(27, 23, 21, 0.92); }
+  .dark .bg-cream-50\/95 { background-color: rgba(27, 23, 21, 0.95); }
+  .dark .bg-cream-100 { background-color: #241f1d; }
+  .dark .bg-cream-100\/90 { background-color: rgba(36, 31, 29, 0.92); }
+  .dark .bg-white { background-color: #2a2422; }
+  .dark .bg-white\/90 { background-color: rgba(42, 36, 34, 0.94); }
+  .dark .bg-white\/80 { background-color: rgba(42, 36, 34, 0.86); }
+  .dark .border-cream-300 { border-color: #3a2f2a; }
+  .dark .border-cream-300\/70 { border-color: rgba(58, 47, 42, 0.7); }
+  .dark .border-cream-200 { border-color: #3a2f2a; }
+  .dark .hover\:bg-cream-200\/70:hover { background-color: rgba(58, 47, 42, 0.7); }
+  .dark .hover\:bg-cream-100:hover { background-color: #2f2927; }
 }
