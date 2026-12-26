@@ -9,6 +9,7 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { ProductImage } from '../components/craft/ProductImage';
 import { ProductCard } from '../components/craft/ProductCard';
+import { ProductGrid } from '../components/craft/ProductGrid';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Button } from '../components/ui/Button';
 import { ErrorState, Loader } from '../components/ui/Feedback';
@@ -136,9 +137,9 @@ export default function ProductDetails() {
       {data.related.length > 0 && (
         <section className="pt-14">
           <SectionHeading eyebrow="You Might Also Love" title="More Handmade Treasures" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ProductGrid>
             {data.related.map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
+          </ProductGrid>
         </section>
       )}
     </div>

@@ -5,6 +5,7 @@ import App from '../src/App';
 import { AppThemeProvider } from '../src/context/AppThemeProvider';
 import { AuthProvider } from '../src/context/AuthContext';
 import { CartProvider } from '../src/context/CartContext';
+import { ProductCardSettingsProvider } from '../src/context/ProductCardSettingsContext';
 import { ToastProvider } from '../src/context/ToastContext';
 
 window.scrollTo = vi.fn();
@@ -61,9 +62,11 @@ function renderApp() {
     <ToastProvider>
       <AuthProvider>
         <AppThemeProvider>
-          <CartProvider>
-            <App />
-          </CartProvider>
+          <ProductCardSettingsProvider>
+            <CartProvider>
+              <App />
+            </CartProvider>
+          </ProductCardSettingsProvider>
         </AppThemeProvider>
       </AuthProvider>
     </ToastProvider>
@@ -111,7 +114,7 @@ describe('Protected routes redirect unauthenticated visitors', () => {
     localStorage.clear();
   });
 
-  for (const path of ['/checkout', '/profile', '/orders', '/owner', '/owner/orders', '/owner/products', '/owner/customers', '/owner/reports']) {
+  for (const path of ['/checkout', '/profile', '/orders', '/owner', '/owner/orders', '/owner/products', '/owner/customers', '/owner/reports', '/owner/settings']) {
     it(`guards ${path}`, async () => {
       window.history.pushState({}, '', path);
       renderApp();

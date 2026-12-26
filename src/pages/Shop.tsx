@@ -5,6 +5,7 @@ import { useAsync } from '../hooks/useAsync';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { applyProductFilters, getCategories, getProducts } from '../services/products';
 import { ProductCard } from '../components/craft/ProductCard';
+import { ProductGrid } from '../components/craft/ProductGrid';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Button } from '../components/ui/Button';
 import { ErrorState, Loader } from '../components/ui/Feedback';
@@ -117,9 +118,9 @@ export default function Shop() {
               <div className="mt-6"><Button variant="outline" onClick={clearAll}>Show All Products</Button></div>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ProductGrid>
               {filtered.map((product) => <ProductCard key={product.id} product={product} />)}
-            </div>
+            </ProductGrid>
           )}
         </>
       )}

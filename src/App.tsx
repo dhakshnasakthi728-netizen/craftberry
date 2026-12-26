@@ -25,6 +25,7 @@ import ManageOrders from './admin/ManageOrders';
 import ManageProducts from './admin/ManageProducts';
 import ManageCustomers from './admin/ManageCustomers';
 import Reports from './admin/Reports';
+import Settings from './admin/Settings';
 
 export default function App() {
   return (
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/owner/products" element={<OwnerRoute><ManageProducts /></OwnerRoute>} />
         <Route path="/owner/customers" element={<OwnerRoute><ManageCustomers /></OwnerRoute>} />
         <Route path="/owner/reports" element={<OwnerRoute><Reports /></OwnerRoute>} />
+        <Route path="/owner/settings" element={<OwnerRoute><Settings /></OwnerRoute>} />
       </Routes>
     </BrowserRouter>
   );

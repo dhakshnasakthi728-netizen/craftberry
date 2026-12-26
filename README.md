@@ -152,6 +152,7 @@ cp .env.example .env.local
    | `supabase/migrations/003_functions_and_seed.sql` | `place_order`, `update_order_status`, `mark_payment_confirmed`, 8 categories, 16 products |
    | `supabase/migrations/004_storage.sql` | Public `product-images` bucket (5 MB, images only), owner-only upload policies |
    | `supabase/migrations/005_track_order.sql` | Secure `track_order` RPC (Order ID + mobile verification) |
+   | `supabase/migrations/007_product_card_settings.sql` | Singleton `product_card_settings` table: public read, owner-only write RLS (Product Card Customization) |
 
    See `supabase/migrations/README.md` for details.
 
@@ -225,6 +226,7 @@ The Owner Dashboard has **Sync Now** (`action: "sync-all"`) and per-order **Sync
 5. **Manage Products**: create/edit products, change stock and availability, upload product images (stored in the public `product-images` Supabase Storage bucket; out-of-stock items are hidden from the customer shop automatically).
 6. **Reports**: revenue, order/status breakdown, best-selling creations, and customer summaries computed from real orders.
 7. **Dashboard**: sync status indicator and **Sync Now** button for a full spreadsheet reconciliation.
+8. **Settings → Product Card Customization**: customize card width/height, product image height/aspect ratio/fit, title and price font sizes, description visibility, border radius, card spacing/gap, inner padding, and desktop/mobile cards per row. Includes an instant live preview plus **Save Changes** and **Reset to Default**; settings are stored in Supabase with public read and owner-only write RLS and applied consistently to the Products page, Categories page, related products, and all customer product grids.
 
 ---
 
@@ -271,11 +273,11 @@ craftberry/
 ├── api/                       # Vercel serverless Sheets sync (sheets-sync.js, _sheetsSync.mjs)
 ├── server/dev-api.mjs         # Local backend for /api/sheets-sync
 ├── scripts/dev.mjs            # Runs Vite + local API together
-├── supabase/migrations/       # 001–005 SQL migrations + README
+├── supabase/migrations/       # 001–007 SQL migrations + README
 ├── public/art/                # 16 original product SVG illustrations, favicon
 ├── src/
 │   ├── pages/                 # 16 customer page components
-│   ├── admin/                 # 5 owner dashboard sections + AdminLayout
+│   ├── admin/                 # 6 owner dashboard sections + AdminLayout
 │   ├── components/            # UI primitives, craft decorations, layout
 │   ├── context/               # Auth, Cart, Toast providers
 │   ├── services/              # Supabase, products, orders, auth, Sheets, WhatsApp, contact
@@ -290,12 +292,13 @@ craftberry/
 
 ## Testing Status
 
-**Verified locally (`npm test`: 5 files, 39 tests passing; `npm run build`: TypeScript + Vite build passing):**
+**Verified locally (`npm test`: 7 files, 49 tests passing; `npm run build`: TypeScript + Vite build passing):**
 - WhatsApp link generation and message content (4 tests)
 - Catalog integrity, filters, and form/order input validation (6 tests)
 - Reports and revenue math (3 tests)
 - Sheets backend auth, configuration checks, and 12-column row mapping (5 tests)
-- Every public route renders its own page and every protected route redirects unauthenticated visitors (21 tests)
+- Every public route renders its own page and every protected route redirects unauthenticated visitors (22 tests)
+- Product card settings normalization, live card/grid styling, live preview, save/reset, and owner-only guard (9 tests)
 
 **Not verified without your credentials (no credentials were invented or mocked as "live"):**
 - Live Supabase sign-up/login, image uploads, `place_order`, `track_order`, RLS enforcement, and SQL migration execution against a real Postgres instance (migrations were manually reviewed).

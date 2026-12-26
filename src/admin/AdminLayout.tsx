@@ -8,6 +8,7 @@ import {
   Menu,
   Package,
   RefreshCw,
+  Settings,
   Users,
   X,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ const navItems = [
   { to: '/owner/products', label: 'Manage Products', icon: Package, end: false },
   { to: '/owner/customers', label: 'Customers', icon: Users, end: false },
   { to: '/owner/reports', label: 'Reports', icon: BarChart3, end: false },
+  { to: '/owner/settings', label: 'Settings', icon: Settings, end: false },
 ];
 
 export function AdminLayout({ children, syncStatus = 'Not Configured' }: { children: ReactNode; syncStatus?: string }) {

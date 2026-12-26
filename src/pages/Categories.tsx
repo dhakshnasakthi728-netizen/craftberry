@@ -3,12 +3,15 @@ import { ArrowRight, Flower2 } from 'lucide-react';
 import { useAsync } from '../hooks/useAsync';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getCategories, getProducts } from '../services/products';
+import { useProductCardSettings } from '../context/ProductCardSettingsContext';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { ErrorState, Loader } from '../components/ui/Feedback';
 import { FlowerDecor } from '../components/craft/Decorations';
+import { ProductGrid } from '../components/craft/ProductGrid';
 
 export default function Categories() {
   useDocumentTitle('Explore Categories');
+  const cardSettings = useProductCardSettings();
   const { data, loading, error, reload } = useAsync(async () => {
     const [categories, products] = await Promise.all([getCategories(), getProducts()]);
     return { categories, products };
@@ -26,7 +29,7 @@ export default function Categories() {
       {error && <ErrorState message={error} onRetry={reload} />}
 
       {!loading && !error && data && (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ProductGrid>
           {data.categories.map((cat, index) => {
             const count = data.products.filter((p) => p.category_id === cat.id).length;
             return (
@@ -34,6 +37,7 @@ export default function Categories() {
                 key={cat.id}
                 to={`/shop?category=${cat.slug}`}
                 className="craft-card group relative flex flex-col overflow-hidden text-center"
+                style={{ borderRadius: `${cardSettings.borderRadius}px` }}
               >
                 <div className="relative overflow-hidden bg-cream-100">
                   <img
@@ -61,7 +65,7 @@ export default function Categories() {
               </Link>
             );
           })}
-        </div>
+        </ProductGrid>
       )}
     </div>
   );
