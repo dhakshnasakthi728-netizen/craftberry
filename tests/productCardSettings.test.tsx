@@ -9,6 +9,7 @@ import { ToastProvider } from '../src/context/ToastContext';
 import {
   DEFAULT_PRODUCT_CARD_SETTINGS,
   normalizeProductCardSettings,
+  validateProductCardSettings,
   type ProductCardSettings,
 } from '../src/services/productCardSettings';
 import type { Product } from '../src/types';
@@ -63,6 +64,7 @@ describe('Product card settings normalization', () => {
       cardGap: 24,
       cardPadding: 20,
       desktopColumns: 4,
+      tabletColumns: 2,
       mobileColumns: 1,
     });
   });
@@ -81,6 +83,7 @@ describe('Product card settings normalization', () => {
       cardGap: 1,
       cardPadding: 100,
       desktopColumns: 12,
+      tabletColumns: 0,
       mobileColumns: 0,
     });
     expect(normalized).toEqual({
@@ -96,8 +99,17 @@ describe('Product card settings normalization', () => {
       cardGap: 8,
       cardPadding: 40,
       desktopColumns: 6,
+      tabletColumns: 1,
       mobileColumns: 1,
     });
+  });
+
+  it('validates settings before saving', () => {
+    expect(validateProductCardSettings(DEFAULT_PRODUCT_CARD_SETTINGS)).toBeNull();
+    expect(validateProductCardSettings({ ...DEFAULT_PRODUCT_CARD_SETTINGS, mobileColumns: 3 })).toMatch(/Mobile cards per row/);
+    expect(validateProductCardSettings({ ...DEFAULT_PRODUCT_CARD_SETTINGS, tabletColumns: 4 })).toMatch(/Tablet cards per row/);
+    expect(validateProductCardSettings({ ...DEFAULT_PRODUCT_CARD_SETTINGS, imageFit: 'fill' })).toMatch(/image fit/);
+    expect(validateProductCardSettings({ ...DEFAULT_PRODUCT_CARD_SETTINGS, cardGap: 99 })).toMatch(/Card spacing/);
   });
 });
 
@@ -119,12 +131,14 @@ describe('Product card and grid styling', () => {
       cardGap: 36,
       cardPadding: 16,
       desktopColumns: 3,
+      tabletColumns: 2,
       mobileColumns: 2,
     };
     const { container } = renderCard(custom);
 
     const grid = container.querySelector('.product-grid') as HTMLElement;
     expect(grid.style.getPropertyValue('--cb-desktop-cols')).toBe('3');
+    expect(grid.style.getPropertyValue('--cb-tablet-cols')).toBe('2');
     expect(grid.style.getPropertyValue('--cb-mobile-cols')).toBe('2');
     expect(grid.style.getPropertyValue('--cb-gap')).toBe('36px');
 

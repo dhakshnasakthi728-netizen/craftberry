@@ -9,6 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Button } from '../components/ui/Button';
 import { Field, Input } from '../components/ui/FormFields';
+import { PasswordInput } from '../components/ui/PasswordInput';
 import { FlowerDecor } from '../components/craft/Decorations';
 
 export default function Register() {
@@ -78,7 +79,7 @@ export default function Register() {
             <Input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="9876543210" error={errors.phone} />
           </Field>
           <Field label="Password" required error={errors.password} hint="At least 6 characters">
-            <Input type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Create a password" error={errors.password} />
+            <PasswordInput autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Create a password" error={errors.password} />
           </Field>
           {serverError && <p className="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800">{serverError}</p>}
           <Button type="submit" fullWidth size="lg" loading={loading} icon={<UserPlus className="h-4 w-4" />}>Create My Account</Button>

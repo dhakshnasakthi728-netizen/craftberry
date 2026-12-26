@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Button } from '../components/ui/Button';
 import { Field, Input } from '../components/ui/FormFields';
+import { PasswordInput } from '../components/ui/PasswordInput';
 import { FlowerDecor } from '../components/craft/Decorations';
 
 export default function OwnerLogin() {
@@ -62,7 +63,7 @@ export default function OwnerLogin() {
             <Input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="owner@example.com" />
           </Field>
           <Field label="Password" required>
-            <Input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" />
+            <PasswordInput autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" />
           </Field>
           {error && <p className="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800">{error}</p>}
           <Button type="submit" fullWidth size="lg" loading={loading} icon={<Lock className="h-4 w-4" />}>Enter Dashboard</Button>

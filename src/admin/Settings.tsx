@@ -13,6 +13,7 @@ import {
   SETTINGS_LIMITS,
   normalizeProductCardSettings,
   saveProductCardSettings,
+  validateProductCardSettings,
   type ImageAspectRatio,
   type ImageFit,
   type ProductCardSettings,
@@ -103,6 +104,11 @@ export default function Settings() {
   const handleSave = async () => {
     if (!isOwner) {
       toast.error('Not allowed', 'Only the store owner can change product card settings.');
+      return;
+    }
+    const validationError = validateProductCardSettings(draft);
+    if (validationError) {
+      toast.error('Check your settings', validationError);
       return;
     }
     const cleaned = normalizeProductCardSettings(draft);
@@ -238,9 +244,10 @@ export default function Settings() {
 
               <div className="border-t border-cream-200 pt-6">
                 <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-lavender-700">Responsive Grid Columns</h3>
-                <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                  {numberField('desktopColumns', 'Cards per row on desktop', '1–6 columns on large screens')}
-                  {numberField('mobileColumns', 'Cards per row on mobile', '1–2 columns on small screens')}
+                <div className="mt-3 grid gap-4 sm:grid-cols-3">
+                  {numberField('desktopColumns', 'Cards per row on desktop', '1–6 columns (≥1024px)')}
+                  {numberField('tabletColumns', 'Cards per row on tablet', '1–3 columns (640–1023px)')}
+                  {numberField('mobileColumns', 'Cards per row on mobile', '1–2 columns (<640px)')}
                 </div>
               </div>
             </div>
@@ -268,8 +275,8 @@ export default function Settings() {
 
             <p className="mt-4 text-xs leading-relaxed text-cocoa-500">
               Saved grid: {effective.mobileColumns} {effective.mobileColumns === 1 ? 'card' : 'cards'} per row on mobile,{' '}
-              {effective.desktopColumns} on desktop, {effective.cardGap}px gap. Only the store owner can save these settings;
-              customers can only view them.
+              {effective.tabletColumns} on tablet, {effective.desktopColumns} on desktop, {effective.cardGap}px gap. Only the store owner
+              can save these settings; customers can only view them.
             </p>
           </div>
         </aside>

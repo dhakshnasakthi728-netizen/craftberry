@@ -15,7 +15,7 @@ export function ProductGrid({
   const settings = settingsOverride ?? useProductCardSettings();
   const style = {
     '--cb-mobile-cols': settings.mobileColumns,
-    '--cb-tablet-cols': 2,
+    '--cb-tablet-cols': settings.tabletColumns,
     '--cb-desktop-cols': settings.desktopColumns,
     '--cb-gap': `${settings.cardGap}px`,
   } as CSSProperties;

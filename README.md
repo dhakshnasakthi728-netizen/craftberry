@@ -226,7 +226,7 @@ The Owner Dashboard has **Sync Now** (`action: "sync-all"`) and per-order **Sync
 5. **Manage Products**: create/edit products, change stock and availability, upload product images (stored in the public `product-images` Supabase Storage bucket; out-of-stock items are hidden from the customer shop automatically).
 6. **Reports**: revenue, order/status breakdown, best-selling creations, and customer summaries computed from real orders.
 7. **Dashboard**: sync status indicator and **Sync Now** button for a full spreadsheet reconciliation.
-8. **Settings → Product Card Customization**: customize card width/height, product image height/aspect ratio/fit, title and price font sizes, description visibility, border radius, card spacing/gap, inner padding, and desktop/mobile cards per row. Includes an instant live preview plus **Save Changes** and **Reset to Default**; settings are stored in Supabase with public read and owner-only write RLS and applied consistently to the Products page, Categories page, related products, and all customer product grids.
+8. **Settings → Product Card Customization**: customize card width/height, product image height/aspect ratio/fit, title and price font sizes, description visibility, border radius, card spacing/gap, inner padding, and desktop/tablet/mobile cards per row. Includes an instant live preview plus **Save Changes** and **Reset to Default**; settings are stored in `public.product_card_settings` (migration `007`) with public read and owner-only write RLS and applied consistently to the Products page, Categories page, related products, and all customer product grids.
 
 ---
 
@@ -292,13 +292,14 @@ craftberry/
 
 ## Testing Status
 
-**Verified locally (`npm test`: 7 files, 49 tests passing; `npm run build`: TypeScript + Vite build passing):**
+**Verified locally (`npm test`: 8 files, 55 tests passing; `npm run build`: TypeScript + Vite build passing):**
 - WhatsApp link generation and message content (4 tests)
 - Catalog integrity, filters, and form/order input validation (6 tests)
 - Reports and revenue math (3 tests)
 - Sheets backend auth, configuration checks, and 12-column row mapping (5 tests)
-- Every public route renders its own page and every protected route redirects unauthenticated visitors (22 tests)
-- Product card settings normalization, live card/grid styling, live preview, save/reset, and owner-only guard (9 tests)
+- Every public route renders its own page and every protected route redirects unauthenticated visitors (24 tests)
+- Product card settings normalization/validation, responsive card/grid styling, live preview, save/reset, and owner-only guard (10 tests)
+- Password visibility toggle on Login, Register, and Owner Login (3 tests)
 
 **Not verified without your credentials (no credentials were invented or mocked as "live"):**
 - Live Supabase sign-up/login, image uploads, `place_order`, `track_order`, RLS enforcement, and SQL migration execution against a real Postgres instance (migrations were manually reviewed).

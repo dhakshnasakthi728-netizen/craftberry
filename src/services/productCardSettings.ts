@@ -22,6 +22,7 @@ export interface ProductCardSettings {
   /** Inner card padding. */
   cardPadding: number;
   desktopColumns: number;
+  tabletColumns: number;
   mobileColumns: number;
 }
 
@@ -39,6 +40,7 @@ export const DEFAULT_PRODUCT_CARD_SETTINGS: ProductCardSettings = {
   cardGap: 24,
   cardPadding: 20,
   desktopColumns: 4,
+  tabletColumns: 2,
   mobileColumns: 1,
 };
 
@@ -52,6 +54,7 @@ export const SETTINGS_LIMITS = {
   cardGap: { min: 8, max: 48, step: 2 },
   cardPadding: { min: 8, max: 40, step: 2 },
   desktopColumns: { min: 1, max: 6, step: 1 },
+  tabletColumns: { min: 1, max: 3, step: 1 },
   mobileColumns: { min: 1, max: 2, step: 1 },
 } as const;
 
@@ -86,8 +89,50 @@ export function normalizeProductCardSettings(input: unknown): ProductCardSetting
     cardGap: clampInt(raw.cardGap, 'cardGap', d.cardGap),
     cardPadding: clampInt(raw.cardPadding, 'cardPadding', d.cardPadding),
     desktopColumns: clampInt(raw.desktopColumns, 'desktopColumns', d.desktopColumns),
+    tabletColumns: clampInt(raw.tabletColumns, 'tabletColumns', d.tabletColumns),
     mobileColumns: clampInt(raw.mobileColumns, 'mobileColumns', d.mobileColumns),
   };
+}
+
+const FIELD_LABELS: Record<LimitsKey, string> = {
+  cardWidth: 'Card width',
+  cardHeight: 'Card height',
+  imageHeight: 'Image height',
+  titleFontSize: 'Product title font size',
+  priceFontSize: 'Product price font size',
+  borderRadius: 'Card border radius',
+  cardGap: 'Card spacing / gap',
+  cardPadding: 'Card inner padding',
+  desktopColumns: 'Desktop cards per row',
+  tabletColumns: 'Tablet cards per row',
+  mobileColumns: 'Mobile cards per row',
+};
+
+/** Returns a human-readable validation error, or null when all values are valid. */
+export function validateProductCardSettings(input: unknown): string | null {
+  if (!input || typeof input !== 'object') return 'Settings are missing or invalid.';
+  const raw = input as Record<string, unknown>;
+  for (const key of Object.keys(SETTINGS_LIMITS) as LimitsKey[]) {
+    const limits = SETTINGS_LIMITS[key];
+    const value = raw[key];
+    const num = typeof value === 'number' ? value : Number(value);
+    if (!Number.isFinite(num) || num < limits.min || num > limits.max) {
+      return `${FIELD_LABELS[key]} must be a whole number between ${limits.min} and ${limits.max}.`;
+    }
+    if (!Number.isInteger(num)) {
+      return `${FIELD_LABELS[key]} must be a whole number.`;
+    }
+  }
+  if (!IMAGE_ASPECT_RATIOS.includes(raw.imageAspectRatio as ImageAspectRatio)) {
+    return 'Select a valid product image aspect ratio.';
+  }
+  if (!IMAGE_FITS.includes(raw.imageFit as ImageFit)) {
+    return 'Select a valid product image fit (cover or contain).';
+  }
+  if (typeof raw.showDescription !== 'boolean') {
+    return 'Product description visibility must be enabled or disabled.';
+  }
+  return null;
 }
 
 function toCamelCase(row: Record<string, unknown>): Partial<ProductCardSettings> {
@@ -104,6 +149,7 @@ function toCamelCase(row: Record<string, unknown>): Partial<ProductCardSettings>
     cardGap: row.card_gap as number,
     cardPadding: row.card_padding as number,
     desktopColumns: row.desktop_columns as number,
+    tabletColumns: row.tablet_columns as number,
     mobileColumns: row.mobile_columns as number,
   };
 }
@@ -132,6 +178,8 @@ export async function saveProductCardSettings(input: ProductCardSettings): Promi
   if (!supabase) {
     throw new Error('Supabase is not configured yet.');
   }
+  const validationError = validateProductCardSettings(input);
+  if (validationError) throw new Error(validationError);
   const values = normalizeProductCardSettings(input);
   const { data, error } = await supabase
     .from('product_card_settings')
@@ -150,6 +198,7 @@ export async function saveProductCardSettings(input: ProductCardSettings): Promi
         card_gap: values.cardGap,
         card_padding: values.cardPadding,
         desktop_columns: values.desktopColumns,
+        tablet_columns: values.tabletColumns,
         mobile_columns: values.mobileColumns,
       },
       { onConflict: 'id' }

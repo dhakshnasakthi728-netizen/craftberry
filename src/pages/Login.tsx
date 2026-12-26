@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Button } from '../components/ui/Button';
 import { Field, Input } from '../components/ui/FormFields';
+import { PasswordInput } from '../components/ui/PasswordInput';
 import { FlowerDecor } from '../components/craft/Decorations';
 
 export default function Login() {
@@ -57,7 +58,7 @@ export default function Login() {
             <Input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
           </Field>
           <Field label="Password" required>
-            <Input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" />
+            <PasswordInput autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" />
           </Field>
           <div className="text-right">
             <Link to="/forgot-password" className="text-xs font-bold text-berry-600 hover:underline">Forgot password?</Link>

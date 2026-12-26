@@ -55,6 +55,7 @@ describe('Owner Settings - Product Card Customization', () => {
     mocks.save.mockResolvedValue(DEFAULT_PRODUCT_CARD_SETTINGS);
     mocks.updateSettings.mockClear();
     mocks.save.mockClear();
+    mocks.error.mockClear();
   });
 
   afterEach(() => cleanup());
@@ -92,6 +93,23 @@ describe('Owner Settings - Product Card Customization', () => {
     expect(mocks.save.mock.calls[1][0]).toEqual(DEFAULT_PRODUCT_CARD_SETTINGS);
     const previewCard = screen.getByLabelText('Live product card preview').querySelector('article') as HTMLElement;
     expect(previewCard.style.borderRadius).toBe('24px');
+  });
+
+  it('validates settings before saving and shows an error notification', () => {
+    renderSettings();
+    const spins = screen.getAllByRole('spinbutton');
+    // Numeric inputs order ends with: desktopColumns (8), tabletColumns (9), mobileColumns (10).
+    fireEvent.change(spins[10], { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save Changes/i }));
+    expect(mocks.save).not.toHaveBeenCalled();
+    expect(mocks.error).toHaveBeenCalledWith('Check your settings', expect.stringMatching(/Mobile cards per row/));
+  });
+
+  it('reflects tablet cards per row in the live grid summary', () => {
+    renderSettings();
+    const spins = screen.getAllByRole('spinbutton');
+    fireEvent.change(spins[9], { target: { value: '3' } });
+    expect(screen.getByText(/3 on tablet/)).toBeTruthy();
   });
 
   it('does not allow non-owners to save', () => {
