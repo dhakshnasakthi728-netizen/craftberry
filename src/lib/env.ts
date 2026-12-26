@@ -18,4 +18,6 @@ export const ownerWhatsApp = (import.meta.env.VITE_OWNER_WHATSAPP || '9193857016
 export const businessEmail =
   import.meta.env.VITE_BUSINESS_EMAIL || 'owner-email-placeholder@example.com';
 
+export const instagramUrl = 'https://www.instagram.com/_craftberry_._/';
+
 export const isPreviewMode = !supabaseConfig.isConfigured;

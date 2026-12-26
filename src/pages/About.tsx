@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Flower2, Heart, Scissors, Sparkles } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -23,7 +23,7 @@ export default function About() {
               CRAFTBERRY began with a simple belief: a gift feels special when you can sense the hands that made it. What started as a few crochet flowers for friends has grown into a cozy handmade studio offering bouquets, resin keepsakes, jewellery, home decor and personalized surprises.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-cocoa-600 sm:text-base">
-              We work in small batches so every piece gets the time, patience and love it deserves. Nothing here is mass produced â€” every loop, petal and brushstroke is placed by hand.
+              We work in small batches so every piece gets the time, patience and love it deserves. Nothing here is mass produced — every loop, petal and brushstroke is placed by hand.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/shop"><Button icon={<Flower2 className="h-4 w-4" />}>Explore Our Shop</Button></Link>
@@ -44,7 +44,7 @@ export default function About() {
         <div className="grid gap-5 md:grid-cols-3">
           {[
             { icon: Scissors, title: 'Handmade, Always', text: 'Every product is crafted by hand in small batches. Tiny differences are part of its beauty and charm.' },
-            { icon: Sparkles, title: 'Personal & Thoughtful', text: 'Names, initials, colours and little notes â€” we love making something that feels like it was made just for them.' },
+            { icon: Sparkles, title: 'Personal & Thoughtful', text: 'Names, initials, colours and little notes — we love making something that feels like it was made just for them.' },
             { icon: Heart, title: 'Honest & Simple', text: 'Transparent prices, Cash on Delivery and friendly WhatsApp support. No confusing checkout, no hidden fees.' },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="paper-card p-7 text-center">
@@ -60,7 +60,7 @@ export default function About() {
         <div className="paper-card flex flex-col items-center justify-between gap-6 p-8 text-center sm:flex-row sm:text-left sm:p-10">
           <div>
             <p className="font-script text-2xl text-berry-500">Have something special in mind?</p>
-            <h2 className="mt-1 font-display text-2xl font-semibold text-cocoa-800 sm:text-3xl">Let's make it together ðŸŒ¸</h2>
+            <h2 className="mt-1 font-display text-2xl font-semibold text-cocoa-800 sm:text-3xl">Let's make it together 🌸</h2>
             <p className="mt-2 text-sm text-cocoa-600">Message us on WhatsApp to discuss custom colours, names or bulk handmade gifts.</p>
           </div>
           <Link to="/contact"><Button size="lg">Contact The Studio</Button></Link>
@@ -71,5 +71,3 @@ export default function About() {
     </div>
   );
 }
-
-
